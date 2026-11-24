@@ -89,6 +89,22 @@ print("结束，count =", count)
 
 最容易忘的是“更新”。如果漏写了 `count += 1`，count 永远是 1，条件永远成立，程序就会不停地打印“第 1 单”，停不下来。这叫[**死循环**](../../appendix/glossary.md#g-死循环 "条件永远成立又没有 break、停不下来的循环"){ .term }，5.6 节专门讲怎么办。
 
+??? microvideo "思维工具微课｜库存循环跑了一整夜　5 分 01 秒"
+
+    <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/p3.jpg">
+      <source src="../../assets/video/p3.mp4" type="video/mp4">
+    </video>
+
+    **这一集的思维工具：验收标准先行。** 什么时候用：动手之前。怎么用：先写“什么算做好”。局限：标准错了要明着改。
+
+    **看完选两件做：**
+
+    - 玩一玩：单步追踪循环。
+    - 审一审 AI：用 10、9、0、2 考它。
+    - 想一想自己：事先该写哪三条。
+
+    <p class="mv-note">本片配音和部分画面由 AI 生成。</p>
+
 ## 5.2 for 循环与 range { #52 }
 
 ### 5.2.1 for 循环：对每一个都做一遍 { #521 }

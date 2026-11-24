@@ -353,6 +353,22 @@ NameError: name 'shop_nmae' is not defined. Did you mean: 'shop_name'?
 !!! cert "证书考点 · 信息技术水平-人工智能（Python）"
     程序的基本格式（缩进、注释）和常见错误类型是理论题的常见考点，例如“以下哪个是 Python 的注释符号”“下面代码运行会出现什么错误”（详见[证书考点对照](../../certificate.md)）。
 
+??? microvideo "思维工具微课｜第一次报错别慌：红字是程序写给你的信　4 分 41 秒"
+
+    <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/p1.jpg">
+      <source src="../../assets/video/p1.mp4" type="video/mp4">
+    </video>
+
+    **这一集的思维工具：把错误当线索。** 什么时候用：看到报错时。怎么用：问三句。局限：位置只是线索。
+
+    **看完选两件做：**
+
+    - 玩一玩：单步看出错的程序。
+    - 审一审 AI：核对它解释的报错。
+    - 想一想自己：哪次提示没看就关了。
+
+    <p class="mv-note">本片配音和部分画面由 AI 生成。</p>
+
 ## 1.7 前沿视窗：AI 编程助手 { #17 }
 
 2023 年以来，大模型写代码的能力突飞猛进。国内常见的 [**AI 编程助手**](../../appendix/glossary.md#g-AI-编程助手 "基于大模型、能解释代码、排查报错、生成代码的工具"){ .term }（AI Coding Assistant）有阿里云的通义灵码、百度的文心快码（Comate）、字节跳动的 Trae 等，个人用户可以免费使用，一般以插件形式装在 VS Code 等编辑器里。<sup class="cite">[[5]](#ref1-5)</sup> 也可以直接在 DeepSeek、豆包、通义千问等大模型的网页对话框里提问。它们能做的事包括：
