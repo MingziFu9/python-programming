@@ -86,7 +86,9 @@ def plain(s):
     s = re.sub(r'<sup class="cite">.*?</sup>', "", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)(\{[^}]*\})?", r"\1", s)
     s = re.sub(r"\{ *[.#:a-z][^}]*\}", "", s)
-    s = re.sub(r"<[^>]+>", "", s)
+    # HTML 标签只在代码（反引号）外面去掉：`<class 'int'>` 这类代码要保留
+    s = "".join(part if part.startswith("`") else re.sub(r"<[^>]+>", "", part)
+                for part in re.split(r"(`[^`]*`)", s))
     return s.strip()
 
 

@@ -21,6 +21,11 @@ labs_per_chapter: 3                   # 每章实验数；0 表示没有实验
 lab_section: 本章实验                 # 实验部分的二级标题；导论用“在线体验”
 lab_word: 实验                        # 每个实验的三级标题前缀（### 实验 N-M）；导论用“体验”
 frontier_title: 前沿视窗              # 每章“前沿”小节的名称，导论用“身边的 AI”
+slides:                               # 课件的课程特色（系列统一版式见 tools/make_slides.py）
+  family: 基础                        # 课程群：基础 / 系统 / 数据 / 模型 / 应用，决定主题色
+  case: 街坊便利店 · 店员小周学编程     # 封面“贯穿案例”
+  character: xiaozhou                 # 故事页默认人物插画 slides/images/xiaozhou.png
+  prompt: ">>>"                      # 终端页的提示符
 certificates:                         # 对应的职业证书
   - name: 信息技术水平-人工智能（Python）
     issuer: 工业和信息化部教育与考试中心（未找到公开考纲，考点按教育部考试中心《全国计算机等级考试二级 Python 语言程序设计考试大纲（2025 年版）》对照）
