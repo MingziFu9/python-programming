@@ -1248,18 +1248,26 @@ class Deck:
         stem = q["stem"].replace("（　　）", "（    ）")
         tag = rr(s, 56, 120, 100, 34, SOFT, radius=10)
         txt(s, 56, 120, 100, 34, q["kind"] + "题", 18, DARK, True, align="c", anchor="m")
-        size = fit_px([stem], 1168, 150, 32, 20)
-        txt(s, 56, 170, 1168, 150, stem, size, "1F2933", True)
         opts = q["options"] or (["√ 正确", "× 错误"] if q["kind"] == "判断" else [])
-        if q["kind"] == "多选":
-            tag_text = "多选题"
-        cols = 2 if len(opts) > 2 or max(text_width(o) for o in opts) < 30 else 1
+        code = q.get("code", "")
+        if code:
+            # 题干带代码：题干一行，代码在左，选项在右排成一列
+            txt(s, 56, 170, 1168, 60, stem, fit_px([stem], 1168, 60, 30, 20), "1F2933", True)
+            nl = code.count("\n") + 1
+            ch = min(420, nl * 34 + 40)
+            self.code(s, code, P(56), P(250), P(600), P(ch), numbers=True)
+            cols, x0, wide, y0, area = 1, 690, 534, 250, 410
+        else:
+            size = fit_px([stem], 1168, 150, 32, 20)
+            txt(s, 56, 170, 1168, 150, stem, size, "1F2933", True)
+            cols = 2 if len(opts) > 2 or max(text_width(o) for o in opts) < 30 else 1
+            x0, wide, y0, area = 56, 1168, 340, 320
         rows = math.ceil(len(opts) / cols)
-        ow, oh = (1168 - (cols - 1) * 24) / cols, min(96, (320 - (rows - 1) * 16) / rows)
+        ow, oh = (wide - (cols - 1) * 24) / cols, min(96, (area - (rows - 1) * 16) / rows)
         for i, o in enumerate(opts):
             m = re.match(r"^([A-H√×])[.．、 ]\s*(.*)$", o)
             letter, body = (m.group(1), m.group(2)) if m else (chr(65 + i), o)
-            x, y = 56 + (i % cols) * (ow + 24), 340 + (i // cols) * (oh + 16)
+            x, y = x0 + (i % cols) * (ow + 24), y0 + (i // cols) * (oh + 16)
             rr(s, x, y, ow, oh, GREY_BG, radius=14)
             circle(s, x + 18, y + oh / 2 - 22, 44, ACCENT, letter, 20)
             txt(s, x + 80, y, ow - 96, oh, body, fit_px([body], ow - 96, oh - 10, 24, 15), INK, anchor="m")
@@ -1590,9 +1598,12 @@ class Deck:
         for k, l in enumerate(lines):
             p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
             p.line_spacing = 1.2
-            if l.startswith("$ ") or l == "$":
-                m = re.match(r"^\$ ?(.*?)(\s+#\s*.*)?$", l)
-                r = p.add_run(); r.text = prompt + " "; style_run(r, size, "4ADE80", True, mono=True)
+            pm = re.match(r"^(\$|>>>|\.\.\.|>)(?: |$)", l)
+            if pm:
+                # $ 用课程设定的提示符；>>>、...、>（命令行）原样显示
+                shown = prompt if pm.group(1) == "$" else pm.group(1)
+                m = re.match(r"^(?:\$|>>>|\.\.\.|>) ?(.*?)(\s+#\s*.*)?$", l)
+                r = p.add_run(); r.text = shown + " "; style_run(r, size, "4ADE80", True, mono=True)
                 r = p.add_run(); r.text = m.group(1); style_run(r, size, "FFFFFF", True, mono=True)
                 if m.group(2):
                     r = p.add_run(); r.text = m.group(2); style_run(r, size, "FBBF24", mono=True)
@@ -1667,10 +1678,10 @@ class Deck:
         rect(s, 0, 0, W, H, DARK)
         rect(s, 0, 0, P(14), H, ACCENT)
         lines = [v[1] for k, v in sd["items"] if k == "bullet"]
-        last = lines[-1] if lines and re.match(r"^第 *\d+ *章", lines[-1]) else ""
+        last = lines[-1] if lines and (re.match(r"^第 *\d+ *章", lines[-1]) or sd["title"] != "下一章预告") else ""
         body = [l for l in lines if l != last]
         icon(s, "player-track-next", 1040, 420, 180, ACCENT)
-        txt(s, 90, 90, 1100, 40, "下一章预告", 26, "C9D1E6")
+        txt(s, 90, 90, 1100, 40, sd["title"], 26, "C9D1E6")
         if last:
             txt(s, 90, 140, 1100, 90, last.replace("**", ""), 46, "FFFFFF", True)
         y = 290
@@ -1827,7 +1838,7 @@ class Deck:
             return 4
         if sd["title"] == "学习目标":
             return 1
-        if sd["title"] == "下一章预告":
+        if sd["title"] in ("下一章预告", "课程展望"):
             return 1
         return self.MINUTES.get(sd["type"], 2 if kinds & {"table", "mermaid", "code", "image"} else 1.5)
 
@@ -1887,7 +1898,7 @@ class Deck:
                 mapped = True
             elif sd["title"] == "学习目标":
                 self.goals_slide(sd)
-            elif sd["title"] == "下一章预告":
+            elif sd["title"] in ("下一章预告", "课程展望"):
                 if not has_exit:
                     self.exit_slide()
                     self.total += 2
