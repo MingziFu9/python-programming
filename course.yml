@@ -61,3 +61,56 @@ lesson_plan:
   online_ratio: 0.7                   # 线上学时占比（开放大学以线上为主，按实际改）
   teacher: ""                         # 授课教师，留空则教案上留出填写位置
   school: ""                          # 学校名称，留空则不显示
+
+# 首页“先玩一玩”轮播：按轮播顺序写，第 1 个放画面最震撼的。sim 是 docs/sims/ 下的目录名，hook 是一句问句，play 是一句玩法；
+# steps 是录短视频时自动做的操作（写法见 编写规范.md“首页轮播”）。改完运行 python tools/showcase.py record 重录视频。
+showcase_tagline: "看着代码一行一行跑起来"
+showcase:
+  - sim: llm-request
+    hook: "用 Python 给大模型发一条消息，背后发生了什么？"
+    play: "请求、回复、取出内容，三步看清。"
+    vw: 760
+    steps:
+      - ["click", "下一步", {"n": 4, "gap": 0.9, "hold": 1}]
+      - ["poster"]
+      - ["click", "服务器没启动", {"hold": 0.6}]
+      - ["click", "下一步", {"n": 2, "gap": 0.9, "hold": 1}]
+  - sim: run-program
+    hook: "从第一行到最后一行，程序在做什么？"
+    play: "每按一次“下一步”，执行一行。"
+    vw: 760
+    steps:
+      - ["click", "下一步 ▶", {"n": 5, "gap": 0.6, "hold": 0.8}]
+      - ["poster"]
+      - ["click", "出错的程序", {"hold": 0.5}]
+      - ["click", "下一步 ▶", {"n": 4, "gap": 0.6, "hold": 1.2}]
+  - sim: loop-trace
+    hook: "看变量在循环里一步步变化"
+    play: "total 和 i 每一轮都写在右边。"
+    vw: 760
+    steps:
+      - ["click", "下一步 ▶", {"n": 9, "gap": 0.45, "hold": 1}]
+      - ["poster"]
+      - ["click", "找最高营业额", {"hold": 0.5}]
+      - ["click", "下一步 ▶", {"n": 4, "gap": 0.45, "hold": 1}]
+  - sim: pandas-group
+    hook: "一行代码，做了三件事"
+    play: "筛选、分组、汇总，一步一步拆开看。"
+    vw: 760
+    steps:
+      - ["select", "#f", "品类 == \"零食\"", {"hold": 0.6}]
+      - ["select", "#g", "按品类", {"hold": 0.6}]
+      - ["click", "下一步", {"n": 3, "gap": 0.8, "hold": 1.2}]
+      - ["poster"]
+  - sim: class-object
+    hook: "一个模具，压出很多个商品"
+    play: "创建对象，再调用它的方法。"
+    vw: 760
+    steps:
+      - ["click", "创建对象", {"hold": 1}]
+      - ["click", "鸡蛋", {"hold": 0.4}]
+      - ["click", "创建对象", {"hold": 1}]
+      - ["poster"]
+      - ["click", {"role": "button", "name": ".sell(1)"}, {"hold": 1}]
+      - ["click", "面包", {"hold": 0.4}]
+      - ["click", "创建对象", {"hold": 1}]

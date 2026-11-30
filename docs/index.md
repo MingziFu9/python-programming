@@ -11,6 +11,22 @@
     对应证书：信息技术水平-人工智能（Python）
 <!-- course:end -->
 
+<!-- showcase:start -->
+## 先玩一玩
+
+<p class="sc-tagline">看着代码一行一行跑起来</p>
+
+<div class="showcase" aria-label="精选交互动画">
+<ol class="sc-list">
+<li data-sim="sims/llm-request/main.html" data-video="assets/showcase/llm-request" data-title="大模型接口：一次请求与回复" data-play="请求、回复、取出内容，三步看清。"><img src="assets/showcase/llm-request.jpg" alt="大模型接口：一次请求与回复截图" loading="lazy"><p class="sc-hook">用 Python 给大模型发一条消息，背后发生了什么？</p><p><b>大模型接口：一次请求与回复</b>　请求、回复、取出内容，三步看清。</p><p><a href="sims/llm-request/main.html">打开动画</a>　<a class="sc-chap" href="chapters/12-ai-project/" title="第 12 章 Python 与人工智能：综合项目">去读第12章 →</a></p></li>
+<li data-sim="sims/run-program/main.html" data-video="assets/showcase/run-program" data-title="程序是怎么运行的" data-play="每按一次“下一步”，执行一行。"><img src="assets/showcase/run-program.jpg" alt="程序是怎么运行的截图" loading="lazy"><p class="sc-hook">从第一行到最后一行，程序在做什么？</p><p><b>程序是怎么运行的</b>　每按一次“下一步”，执行一行。</p><p><a href="sims/run-program/main.html">打开动画</a>　<a class="sc-chap" href="chapters/01-getting-started/" title="第 1 章 初识 Python：搭好环境，写出第一个程序">去读第1章 →</a></p></li>
+<li data-sim="sims/loop-trace/main.html" data-video="assets/showcase/loop-trace" data-title="循环追踪：变量一步步变化" data-play="total 和 i 每一轮都写在右边。"><img src="assets/showcase/loop-trace.jpg" alt="循环追踪：变量一步步变化截图" loading="lazy"><p class="sc-hook">看变量在循环里一步步变化</p><p><b>循环追踪：变量一步步变化</b>　total 和 i 每一轮都写在右边。</p><p><a href="sims/loop-trace/main.html">打开动画</a>　<a class="sc-chap" href="chapters/05-loops/" title="第 5 章 循环：让程序重复做事">去读第5章 →</a></p></li>
+<li data-sim="sims/pandas-group/main.html" data-video="assets/showcase/pandas-group" data-title="pandas 筛选与分组" data-play="筛选、分组、汇总，一步一步拆开看。"><img src="assets/showcase/pandas-group.jpg" alt="pandas 筛选与分组截图" loading="lazy"><p class="sc-hook">一行代码，做了三件事</p><p><b>pandas 筛选与分组</b>　筛选、分组、汇总，一步一步拆开看。</p><p><a href="sims/pandas-group/main.html">打开动画</a>　<a class="sc-chap" href="chapters/11-data-libs/" title="第 11 章 数据处理初体验：NumPy、pandas 与 Matplotlib">去读第11章 →</a></p></li>
+<li data-sim="sims/class-object/main.html" data-video="assets/showcase/class-object" data-title="类与对象：一个模具压出多个商品" data-play="创建对象，再调用它的方法。"><img src="assets/showcase/class-object.jpg" alt="类与对象：一个模具压出多个商品截图" loading="lazy"><p class="sc-hook">一个模具，压出很多个商品</p><p><b>类与对象：一个模具压出多个商品</b>　创建对象，再调用它的方法。</p><p><a href="sims/class-object/main.html">打开动画</a>　<a class="sc-chap" href="chapters/10-modules-oop/" title="第 10 章 模块、第三方库与面向对象入门">去读第10章 →</a></p></li>
+</ol>
+</div>
+<!-- showcase:end -->
+
 ## 这本书讲什么
 
 Python 是人工智能领域使用最广的编程语言，本专业后续的机器学习、数据分析、深度学习、计算机视觉、自然语言处理等课程，写代码用的都是它。这门课是全专业唯一专门讲 Python 语法的课程，从零开始，不要求任何编程基础。
