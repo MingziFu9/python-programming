@@ -4,7 +4,7 @@
 - id: P1
   title: 第一次报错别慌：红字是程序写给你的信
   tool: 把错误当线索
-  duration: '4:41'
+  duration: '2:25'
   summary: 满屏红字不是电脑坏了，而是程序在告诉你哪里出错，学会读报错信息。
   chapter: 1
   section: '1.6'
@@ -14,7 +14,7 @@
 - id: P2
   title: 0.1 + 0.2 为什么不等于 0.3？
   tool: 找反例
-  duration: '4:42'
+  duration: '2:38'
   summary: 0.1 + 0.2 不等于 0.3，用一个反例看懂浮点数，也学会用反例检验想当然。
   chapter: 2
   section: '2.2'
@@ -24,7 +24,7 @@
 - id: P3
   title: 库存循环跑了一整夜
   tool: 验收标准先行
-  duration: '5:01'
+  duration: '2:50'
   summary: 一个算补货次数的循环跑了一整夜，先想清楚什么时候算完成再写循环。
   chapter: 5
   section: '5.1'
@@ -34,7 +34,7 @@
 - id: P4
   title: 复制粘贴五遍，还是写一个函数？
   tool: 分层拆解
-  duration: '4:26'
+  duration: '2:09'
   summary: 同一段代码复制五遍，改价时漏改一处就对不上账，学会把大问题分层拆成函数。
   chapter: 8
   section: '8.5'
@@ -44,7 +44,7 @@
 - id: P5
   title: 程序崩了，怪用户输错？
   tool: 先留退路
-  duration: '4:39'
+  duration: '2:05'
   summary: 用户多输一个字，程序崩溃、数据全丢：不怪用户，要给程序留好退路。
   chapter: 9
   section: '9.5'

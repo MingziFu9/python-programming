@@ -353,13 +353,13 @@ finally:
 !!! cert "证书考点 · 信息技术水平-人工智能（Python）"
     文件和异常是两个独立的考点：文件部分考 open 的打开方式（r、w、a）、`encoding`、`with`、read/readlines/逐行读、一维与二维数据的存储、CSV 格式；异常部分考 try-except-else-finally 的执行顺序和常见异常类型（详见[证书考点对照](../../certificate.md)）。
 
-??? microvideo "思维工具微课｜程序崩了，怪用户输错？　4 分 38 秒"
+??? microvideo "思维工具微课｜程序崩了，怪用户输错？　2 分 05 秒"
 
     <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/p5.jpg">
       <source src="../../assets/video/p5.mp4" type="video/mp4">
     </video>
 
-    **这一集的思维工具：先留退路。** 什么时候用：碰到人、文件、网络。怎么用：问：错了能重来吗。局限：别把错误藏起来。
+    **这一集的思维工具：先留退路。** 动手之前：这一步出错会怎样。留好退路：能退回去再来一次。局限：接住了也要说出来。
 
     **看完选两件做：**
 

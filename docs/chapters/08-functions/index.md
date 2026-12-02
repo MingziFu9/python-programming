@@ -322,13 +322,13 @@ flowchart TD
 
 `assert 条件` 的意思是“我断定这个条件成立”：成立就什么也不做，不成立就报 `AssertionError`，提醒你函数算错了。写完函数，用几个已知答案的例子测一测，是程序员的基本功。
 
-??? microvideo "思维工具微课｜复制粘贴五遍，还是写一个函数？　4 分 26 秒"
+??? microvideo "思维工具微课｜复制粘贴五遍，还是写一个函数？　2 分 09 秒"
 
     <video class="mv-video" controls preload="none" playsinline poster="../../assets/video/p4.jpg">
       <source src="../../assets/video/p4.mp4" type="video/mp4">
     </video>
 
-    **这一集的思维工具：分层拆解。** 什么时候用：又长又乱，或出现第二遍。怎么用：拆几层，各管什么。局限：第三次再拆也不迟。
+    **这一集的思维工具：分层拆解。** 什么时候用：又长又乱，或出现第二遍。怎么用：拆成几层，每层管一件事。局限：只用一次的不必硬拆。
 
     **看完选两件做：**
 
